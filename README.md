@@ -21,8 +21,6 @@ This project uses an **Arduino Uno**, a **DFPlayer Mini**, and a **light sensor*
 ---
 
 ## 🧰 Hardware Required
-
-### Core Components
 - Arduino Uno
 - Bread Board  
 - DFPlayer Mini MP3 Module

@@ -11,7 +11,6 @@ SoftwareSerial mySoftwareSerial(11, 10); // Create a software serial connection 
 DFRobotDFPlayerMini myDFPlayer;          // Create a DFPlayerMini object
 const int sensor_pin = A0;// sensor pin
 int sensor;// sensor reading
-const int pushButtonPin = 2;        // Define the pin number for the push button
 const int threshold = 20;  // threshold to turn LED on
 bool buttonState;                   // Variable to store the state of the button
 bool wasButtonPressed = false;      // Flag to track whether the button was previously pressed
@@ -19,7 +18,6 @@ bool wasButtonPressed = false;      // Flag to track whether the button was prev
 void setup() {
   mySoftwareSerial.begin(9600);     // Start software serial communication at 9600 baud rate
   Serial.begin(115200);             // Start serial communication at 115200 baud rate
- pinMode(pushButtonPin, INPUT_PULLUP); // Set push button pin as input with internal pull-up resistor
   
   if (!myDFPlayer.begin(mySoftwareSerial)) { // Initialize the DFPlayer Mini module
     Serial.println(F("Not initialized:"));
@@ -36,16 +34,17 @@ void setup() {
 }
 
 void loop() {
-  //buttonState = digitalRead(pushButtonPin); // Read the state of the button
+  
     sensor = analogRead(sensor_pin);   // read sensor value
     Serial.println(sensor);
              
     if (sensor<threshold) {         
-      myDFPlayer.play(1);            // Play the third audio file on the SD card
-      delay(0.2);                   // Delay for 2 seconds      // Set the flag to true to indicate that the button was pressed
+      myDFPlayer.play(1);            
+      delay(0.2);                   // Delay for 2 seconds      
     }
-   else {                           // If the button is not pressed
-    Serial.println("Push button not pressed");
-    wasButtonPressed = false;        // Reset the flag when the button is released
+   else {                           // If no light is sensed
+    Serial.println("No Light");
+    
   }
 }
+

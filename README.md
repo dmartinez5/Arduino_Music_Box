@@ -1,5 +1,10 @@
 # 🎵 Arduino Music Box (Arduino + DFPlayer Mini)
 
+
+## 🎥 Project Demo
+
+👉 **[Watch the Full Demo Video](https://www.youtube.com/shorts/cRfri73wGZA?feature=share)**  
+
 This project uses an **Arduino Uno**, a **DFPlayer Mini**, and a **light sensor** to create a battery-powered audio device that:
 
 - ☀️ Plays music when light is detected  
